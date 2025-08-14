@@ -1,0 +1,38 @@
+{
+    "name": "aithentic/account",
+    "description": "This package is used to get account module integrated with laravel app.",
+    "minimum-stability": "dev",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Manish Jakhode",
+            "email": "manish.jakhode@debutinfotech.com"
+        }
+    ],
+    "require": {
+        "erusev/parsedown": "^1.7",
+        "php": "^7.2.5|^8.0",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^3.7",
+        "mockery/mockery": "^1.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Aithentic\\Account\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Aithentic\\Account\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Aithentic\\Account\\AccountServiceProvider"
+            ]
+        }
+    }
+}

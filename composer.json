@@ -1,0 +1,121 @@
+{
+    "name": "aithentic/aithentic-web",
+    "type": "project",
+    "description": "Manage IT assets with ease.",
+    "keywords": [
+        "framework",
+        "laravel"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ashallendesign/short-url": "^7.2",
+        "aws/aws-sdk-php": "*",
+        "bacon/bacon-qr-code": "^2.0",
+        "barryvdh/laravel-dompdf": "^2.0",
+        "darkaonline/l5-swagger": "8.6.2",
+        "dragonmantank/cron-expression": "^3.3",
+        "guzzlehttp/guzzle": "^7.7",
+        "intervention/image": "^2.5",
+        "itsgoingd/clockwork": "^5.3",
+        "laravel/framework": "^11.0",
+        "laravel/horizon": "^5.0",
+        "laravel/scout": "^10.11.3",
+        "laravel/tinker": "^2.5",
+        "league/csv": "^9.23",
+        "league/flysystem-aws-s3-v3": "^3.0",
+        "maatwebsite/excel": "^3.1",
+        "nesbot/carbon": "^2.43",
+        "opcodesio/log-viewer": "^3.17",
+        "open-telemetry/api": "^1.0",
+        "open-telemetry/exporter-otlp": "^1.0",
+        "open-telemetry/opentelemetry-auto-laravel": "^1.0.1",
+        "open-telemetry/opentelemetry-auto-psr18": "^1.0",
+        "open-telemetry/opentelemetry-auto-slim": "^1.0",
+        "open-telemetry/sdk": "^1.0",
+        "open-telemetry/sem-conv": "^1.27",
+        "opensearch-project/opensearch-php": "^2.2",
+        "paragonie/random_compat": "2.*",
+        "phpoffice/phpword": "^1.0",
+        "predis/predis": "^1.1",
+        "pusher/pusher-php-server": "^5.0",
+        "ramsey/uuid": "^4.7",
+        "robsontenorio/laravel-keycloak-guard": "^1.4",
+        "sentry/sentry-laravel": "^4.8",
+        "simplesoftwareio/simple-qrcode": "~4",
+        "squizlabs/php_codesniffer": "^3.6",
+        "stripe/stripe-php": "^10.4",
+        "twilio/sdk": "^6.15",
+        "tymon/jwt-auth": "^2.1.1"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.9.1",
+        "kitloong/laravel-migrations-generator": "^7.0",
+        "laravel/pint": "^1.22",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.1",
+        "phpunit/phpunit": "^10.0",
+        "spatie/laravel-ignition": "^2.0"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "tbachert/spi": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": [
+                "laravel/telescope"
+            ]
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "App\\Jobs\\v1\\": "app/Jobs/v1/",
+            "App\\Jobs\\v7\\": "app/Jobs/v7/",
+            "App\\Jobs\\v8\\": "app/Jobs/v8/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeds/",
+            "Acme\\": "src/"
+        },
+        "files": [
+            "app/Helper/Helper.php",
+            "app/Helper/CommonHelper.php",
+            "app/Helper/RegularExpressions.php",
+            "app/Helper/constants/ModuleName.php",
+            "app/Helper/constants/ExportFile.php",
+            "app/Helper/constants/TableAliasConstant.php",
+            "app/Helper/constants/Constant.php",
+            "config/aithentic.php",
+            "config/export.php",
+            "tests/Helpers/Helper.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/",
+            "Aithentic\\Account\\": "packages/aithentic/account/src/",
+            "Aithentic\\Dashboard\\": "packages/aithentic/dashboard/src/",
+            "Aithentic\\Alert\\": "packages/aithentic/alert/src/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi"
+        ]
+    }
+}

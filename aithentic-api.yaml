@@ -1,0 +1,142 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: core-api-deployment
+  namespace: aithentic-${env}
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aithentic-core-api
+  template:
+    metadata:
+      labels:
+        app: aithentic-core-api
+    spec:
+      nodeSelector:
+        instance-type: spot
+      tolerations:
+      - effect: NoSchedule
+        key: instance-type
+        operator: Equal
+        value: spot
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - aithentic-core-api
+            topologyKey: kubernetes.io/hostname
+      containers:
+        - name: aithentic-core-api-container
+          image: ${image}
+          volumeMounts:
+            - name: logs
+              mountPath: /var/www/aithentic-web/storage/logs
+          envFrom:
+            - configMapRef:
+                name: aithentic-core-${env}-api-k8s-configmap
+          resources:
+            requests:
+              memory: 256Mi
+              cpu: 512m
+            limits:
+              memory: 13192Mi
+              cpu: 4096m
+          ports:
+            - containerPort: 80
+#Apache exporter
+        - name: aithentic-core-api-${env}-apache-exporter
+          image: 323500295462.dkr.ecr.us-east-2.amazonaws.com/apache-exporter:latest
+          args:
+          - "--scrape_uri=http://aithentic-core-api-service/server-status?auto"
+          ports:
+          - containerPort: 9117
+            
+      volumes:
+        - name: logs
+          persistentVolumeClaim:
+            claimName: aithentic-core-api-${env}-efs-pvc
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aithentic-core-api-service
+  namespace: aithentic-${env}
+spec:
+  selector:
+    app: aithentic-core-api
+  ports:
+  - name: aithentic-core-api-${env}
+    protocol: TCP
+    port: 80
+    targetPort: 80
+  - name: aithentic-core-api-${env}-apache-exporter
+    protocol: TCP
+    port: 9117
+    targetPort: 9117
+    
+# ---
+# apiVersion: v1
+# kind: PersistentVolume
+# metadata:
+#   name: aithentic-core-api-${env}-efs-pv
+#   namespace: aithentic-${env}
+# spec:
+#   capacity:
+#     storage: 30Gi
+#   volumeMode: Filesystem
+#   accessModes:
+#     - ReadWriteMany
+#   persistentVolumeReclaimPolicy: Retain
+#   storageClassName: efs-${env}-sc
+#   csi:
+#     driver: efs.csi.aws.com
+#     volumeHandle: fs-01e9a10edeeb1ac97:/aithentic-web-api-${env}
+
+# ---
+# apiVersion: v1
+# kind: PersistentVolumeClaim
+# metadata:
+#   name: aithentic-core-api-${env}-efs-pvc
+#   namespace: aithentic-${env}  
+# spec:
+#   accessModes:
+#     - ReadWriteMany
+#   storageClassName: efs-${env}-sc
+#   resources:
+#     requests:
+#       storage: 30Gi
+
+
+# ---
+# apiVersion: autoscaling/v2
+# kind: HorizontalPodAutoscaler
+# metadata:
+#   name: aithentic-core-api
+#   namespace: aithentic-${env}
+# spec:
+#   scaleTargetRef:
+#     apiVersion: apps/v1
+#     kind: Deployment
+#     name: core-api-deployment
+#   minReplicas: 2
+#   maxReplicas: 5
+#   metrics:
+#     - type: Resource
+#       resource:
+#         name: cpu
+#         target:
+#           type: Utilization
+#           averageUtilization: 90
+#     - type: Resource
+#       resource:
+#         name: memory
+#         target:
+#           type: AverageValue
+#           averageValue: 3500Mi

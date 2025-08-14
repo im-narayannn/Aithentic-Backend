@@ -1,0 +1,37 @@
+{
+    "name": "aithentic/alert",
+    "description": "This package used to send alert from the system library",
+    "type": "library",
+    "require": {
+        "php": "^7.2|8.0",
+        "mockery/mockery": "^1.2"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^3.7"
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "imManish",
+            "email": "project.developer1@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Aithentic\\Alert\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Aithentic\\Alert\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Aithentic\\Alert\\AlertServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev"
+}

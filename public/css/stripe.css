@@ -1,0 +1,164 @@
+.container{
+    width:100%;
+    padding: 0 40px;
+}
+.welcome-main {
+    width: 100%;
+    margin: auto;
+    padding: 0;
+}
+.filterConatiner{
+    display:inline-block;
+  }
+  .inc{
+    cursor: pointer;
+  }
+  .dec{
+    cursor: pointer;
+    margin-left: -10px;
+  }
+
+  .borderT{
+      padding: 10px;
+      border: 0px;
+      border-top:  1px solid rgba(221, 214, 214, 0.932);
+      border-bottom:  1px solid rgba(221, 214, 214, 0.932);
+      margin-right: 15px;
+      margin-left: 15px;
+  }
+
+.background-white{
+    background-color: white;
+    }
+.border-grey{
+  border: 1px solid #ced4da;
+  }
+  .noRec{
+    font-size:24px;
+    text-align: center;
+  }
+  a{
+      text-decoration: none;
+  }
+  .link-conatiner{
+      padding:20px 0;
+      cursor: pointer;
+  }
+  .link-conatiner a{
+      font-size: 18px;
+  }
+  .angle-left{
+      padding: 0 12px 0 0;
+      font-size: large;
+  }
+  .back{
+    color: #618FAF;
+  }
+  .pdf{
+      width: 20px;
+      height: 25px;
+      cursor:pointer;
+  }
+  .pdf-container{
+      padding:0 0 0 15px;
+  }
+  .paid-btn{
+    border: 1px solid #00B050;
+    color:#00B050;
+  }
+  .color-blue{
+    color:#003D5C;
+    font-weight: bold;
+  }
+  .heading{
+    padding-left: 320px;
+    display:inline-block;
+    font-weight: bold;
+    font-size: 22px; 
+  }
+.address{
+    width: 248px;
+    height: auto;
+}
+.billed{
+    width: 248px;
+    height: auto;
+}
+.bill{
+    color: #003D5C;
+    font-weight: 600;
+    font-size: 17px;
+}
+.billedto{
+    width: 150px;
+    height: auto;
+}
+.name{
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: black;
+    font-size: 16px;
+}
+.mtopp{
+    margin-top: -26px;
+}
+.btn-success{
+    padding: 10px 20px;
+}
+/* .left{
+    float: left;
+    margin-bottom: 20px;
+}
+.right{
+    float: right;
+    margin-bottom: 20px;
+    position: relative;
+    right: 10%;
+} */
+.btn1{
+    background-color: #003D5C;
+    color: #dee2e6;
+    border-radius: 3px;
+    left: 45%;
+    position: absolute;
+    height: 50px;
+    width: 188px;
+}
+.paid-button{
+    padding-top: 50px;
+}
+.btn2{
+    background-color: #00B050;
+    color: #dee2e6;
+    border-radius: 5px;
+    left: 45%;
+    position: absolute;
+    height: 30px;
+    width: 265px;
+    border: none;
+}
+.download{
+    padding: 20px;
+}
+.list{
+    font-size: 16px;
+    color: #618FAF;
+    left: 46%;
+    position: absolute;
+}
+.message{
+    color: #003D5C;
+    left: 43%;
+    position: absolute;
+    margin-bottom: 20px;
+}
+.borderless td, .borderless th {
+    border: none;
+}
+.text-dark{
+    background-color: #F5F8FA;
+}
+.invoice-right-content{
+    height: fit-content;
+}

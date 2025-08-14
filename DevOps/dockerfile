@@ -1,0 +1,26 @@
+FROM ubuntu:20.04
+USER root 
+ARG GIT_PASSWORD=eCm5VCp4zXSzH4dJUqNF \
+    GIT_USERNAME=mohanmourya \
+    GIT_BRANCH=QA
+ENV DEBIAN_FRONTEND noninteractive \
+    TZ=America/Los_Angeles
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone    
+RUN apt update -y ; apt install -y apt-utils && apt install -y vim && apt install -y curl ; apt install -y git ; apt install nginx -y ; apt install -y php php-mysql php-fpm ; apt update -y && apt install -y php-common php-json php-mbstring php-zip php-xml php-tokenizer ; apt autoremove -y apache2
+RUN curl -sS https://getcomposer.org/installer | php && mv composer.phar /usr/local/bin/composer && chmod +x /usr/local/bin/composer
+RUN cd /var/www/html && git clone -b ${GIT_BRANCH} https://${GIT_USERNAME}:${GIT_PASSWORD}@bitbucket.org/aithentic2021/aithentic-web.git 
+RUN cd /var/www/html/aithentic-web && ls
+RUN cd /var/www/html/aithentic-web && mkdir bootstrap/cache && mkdir storage 
+RUN chown -R :www-data /var/www/html/aithentic-web/storage && chmod -R 0777 /var/www/html/aithentic-web/storage/ && cd /var/www/html/aithentic-web/storage/ && chmod -R 0777 ./
+RUN chown -R :www-data /var/www/html/aithentic-web/bootstrap/cache && chmod -R 0777 /var/www/html/aithentic-web/bootstrap/cache 
+RUN mkdir -p /var/www/html/aithentic-web/storage/framework 
+RUN cd /var/www/html/aithentic-web && ls && cd storage/framework && mkdir sessions views cache 
+COPY .env /var/www/html/aithentic-web/
+RUN apt install -y php7.4-curl && apt install -y php7.4-gd && apt install -y imagemagick && apt install -y php-imagick && apt install -y php-gmp && apt install -y php-bcmath && apt install -y php-redis && cd /var/www/html/aithentic-web && composer install && php artisan key:generate
+COPY aithentic-web.conf /etc/nginx/sites-available/
+RUN ln -s /etc/nginx/sites-available/aithentic-web.conf /etc/nginx/sites-enabled/ && rm /etc/nginx/sites-enabled/default 
+RUN apt install -y supervisor
+COPY laravel-app.conf /etc/supervisor/conf.d/ 
+RUN service supervisor start && cd /var/www/html/aithentic-web/ && supervisorctl reread && supervisorctl update
+WORKDIR /var/www/html/aithentic-web
+CMD ["/bin/bash", "-c", "service nginx reload && service php7.4-fpm start && php artisan horizon:publish && php artisan queue:restart && php artisan horizon"]

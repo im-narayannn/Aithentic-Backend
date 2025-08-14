@@ -1,0 +1,102 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: core-api-queue-deployment
+  namespace: aithentic-${env}
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aithentic-core-api-queue
+  template:
+    metadata:
+      labels:
+        app: aithentic-core-api-queue
+    spec:
+      containers:
+        - name: aithentic-core-api-queue-container
+          image: ${image}
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: logs
+              mountPath: /var/www/aithentic-web/storage/logs
+          envFrom:
+            - configMapRef:
+                name: aithentic-core-${env}-api-k8s-configmap
+          resources:
+            requests:
+              memory: 512Mi
+              cpu: 512m
+            limits:
+              memory: 6144Mi
+              cpu: 3072m
+      nodeSelector:
+        instance-type: spot
+      tolerations:
+      - effect: NoSchedule
+        key: instance-type
+        operator: Equal
+        value: spot
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - aithentic-core-api-queue
+            topologyKey: kubernetes.io/hostname
+      volumes:
+        - name: logs
+          persistentVolumeClaim:
+            claimName: aithentic-core-api-${env}-efs-pvc
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aithentic-core-api-queue
+  namespace: aithentic-${env}
+spec:
+  selector:
+    app: aithentic-core-api-queue
+  ports:
+  - name: aithentic-core-api-queue-${env}
+    protocol: TCP
+    port: 80
+    targetPort: 80
+
+# ---
+# apiVersion: v1
+# kind: PersistentVolume
+# metadata:
+#   name: aithentic-core-api-${env}-efs-pv
+#   namespace: aithentic-${env}
+# spec:
+#   capacity:
+#     storage: 30Gi
+#   volumeMode: Filesystem
+#   accessModes:
+#     - ReadWriteMany
+#   persistentVolumeReclaimPolicy: Retain
+#   storageClassName: efs-${env}-sc
+#   csi:
+#     driver: efs.csi.aws.com
+#     volumeHandle: fs-01e9a10edeeb1ac97:/aithentic-web-api-${env}
+
+# ---
+# apiVersion: v1
+# kind: PersistentVolumeClaim
+# metadata:
+#   name: aithentic-core-api-${env}-efs-pvc
+#   namespace: aithentic-${env}
+# spec:
+#   accessModes:
+#     - ReadWriteMany
+#   storageClassName: efs-${env}-sc
+#   resources:
+#     requests:
+#       storage: 30Gi
